@@ -1,0 +1,60 @@
+elasticsearch:
+  host: "localhost"
+  port: 9200
+  scheme: "https"
+  username: "elastic"
+  password: "iUiM03keqqe1cOixRcOc"
+  certpath: "/home/tf-gpu/projects/agent_ai/es_ca.crt"
+
+database:
+  engine: "sqlite"
+  path: "rag.db"
+  host: "localhost"
+  port: 3306
+  username: ""
+  password: ""
+
+models:
+  embedding_model:
+    bge-small-zh-v1.5:
+      hf_url: "https://huggingface.co/BAAI/bge-small-zh-v1.5"
+      local_url: "/home/tf-gpu/projects/agent_ai/home_work/model/bge-small-zh-v1.5"
+      dims: 512
+    
+  rerank_model:
+    bge-reranker-base:
+      hf_url: "https://huggingface.co/BAAI/bge-reranker-base"
+      local_url: "/home/tf-gpu/projects/agent_ai/home_work/model/bge-reranker-base"
+    
+  llm:
+    config:
+      temperature: 0.1
+      top_p: 1
+      max_tokens_to_sample: 1024
+    base_model:
+      glm:
+        tokens: ""
+      qwen:
+        tokens: ""
+      gpt:
+        tokens: ""
+
+
+
+device: "cuda"
+
+
+
+rag:
+  llm_base: "http://127.0.0.1:8000/v1"
+  llm_api_key: "EMPTY"
+  llm_model: "/home/tf-gpu/.cache/modelscope/hub/models/Qwen/Qwen2.5-7B-Instruct-GPTQ-Int4"
+  embedding_model: "bge-small-zh-v1.5"
+  rerank_model: "bge-reranker-base"
+  chunk_size: 256
+  chunk_overlap: 20
+  chunk_candidate: 2
+  use_embedding: true
+  use_rerank: false
+  use_rrf: true
+  port: 6006
